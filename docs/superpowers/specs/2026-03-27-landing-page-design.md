@@ -30,7 +30,7 @@ All routes are fully static (no dynamic data, no SSR).
 
 - **Framework**: Next.js (App Router) with TypeScript
 - **Styling**: Tailwind CSS v4 (utility classes only, no custom CSS)
-- **Contact form**: Formspree (free tier) — standard HTML form with `action` URL, no API keys or backend code required
+- **Contact form**: Resend — server action sends email via Resend SDK, API key stored server-side
 - **Hosting**: Vercel (default domain)
 - **No UI library** — the site is simple enough to style with Tailwind directly
 
@@ -112,14 +112,13 @@ Covers:
 
 ## Contact Form Implementation
 
-Using Formspree free tier:
-1. Create a Formspree account and form (done manually by the user)
-2. Get the form endpoint URL (`https://formspree.io/f/{form_id}`)
-3. Standard HTML form with `method="POST"` and `action` pointing to the Formspree URL
-4. Formspree handles spam filtering, email delivery, and a thank-you redirect
-5. No API keys in the codebase — the form ID is not sensitive
-
-The form ID will be configured as an environment variable (`NEXT_PUBLIC_FORMSPREE_ID`) so it's easy to update.
+Using Resend:
+1. User has an existing Resend account
+2. Contact form submits via a Next.js server action
+3. Server action uses the Resend SDK to send an email to bfletcher@gmail.com
+4. Sender address uses `onboarding@resend.dev` (Resend's shared domain) until a custom domain is configured
+5. The submitter's email is set as `replyTo` so the user can reply directly
+6. API key stored server-side in `RESEND_API_KEY` environment variable (not exposed to client)
 
 ## What This Does NOT Include
 
