@@ -6,7 +6,9 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <hr className="mx-auto max-w-4xl border-border" />
       <About />
+      <hr className="mx-auto max-w-4xl border-border" />
       <ContactForm />
     </>
   );
